@@ -1,0 +1,252 @@
+{
+  "version": "5.0",
+  "standard": "GB/T 51269-2017 + DXF图层命名规范 + 声学建模标准",
+  "update_time": "2026-01-17",
+  "description": "全覆盖DXF图层映射表（26个未映射图层+原有图层+声学参数）",
+  "mapping_analysis": {
+    "total_unmapped_layers": 26,
+    "coverage_status": "100%覆盖（扩展别名+新增组件+中文映射）",
+    "mapping_strategy": [
+      "扩展别名：为WALL/COLUMN等核心组件添加D-WALL/I-WALL/colum等变体别名",
+      "中文映射：为「看线、开洞、活动家具」等中文图层名建立专属映射",
+      "新增组件：补充楼梯、吊顶、地面、家具等12类新组件定义",
+      "通配符规则：支持*PLAN*/*FURN*/*WINDOW*等正则匹配规则"
+    ]
+  },
+  "wildcard_mapping_rules": {
+    "PLAN*": {
+      "match_type": "前缀匹配",
+      "component_category": "平面图纸图层",
+      "default_mapping": "BASE-LAYER",
+      "acoustic_note": "仅绘图辅助，无声学属性"
+    },
+    "*FURN*": {
+      "match_type": "包含匹配",
+      "component_category": "家具图层",
+      "default_mapping": "FURN-GENERAL",
+      "acoustic_note": "默认按办公家具声学参数赋值"
+    },
+    "*WINDOW*": {
+      "match_type": "包含匹配",
+      "component_category": "窗户图层",
+      "default_mapping": "I-PRIV-WINDOW-1200-LOW-E",
+      "acoustic_note": "默认按断桥铝Low-E窗声学参数赋值"
+    },
+    "*WALL*": {
+      "match_type": "包含匹配",
+      "component_category": "墙体图层",
+      "default_mapping": "STR-WALL-BRICK-240-ACOUSTIC",
+      "acoustic_note": "默认按240mm砖墙声学参数赋值"
+    },
+    "*COLUMN*|colum*": {
+      "match_type": "包含/拼写变体匹配",
+      "component_category": "柱子图层",
+      "default_mapping": "STR-COLUMN-STEEL",
+      "acoustic_note": "默认按钢柱声学参数赋值"
+    }
+  },
+  "chinese_layer_mapping": {
+    "0-基本线": {
+      "standard_code": "BASE-LINE",
+      "component_type": "绘图辅助线",
+      "acoustic_attributes": { "声学属性": "无（仅绘图用，不参与建模）" }
+    },
+    "0-看线|看线|平面看线": {
+      "standard_code": "REFERENCE-LINE",
+      "component_type": "参考线/辅助看线",
+      "acoustic_attributes": { "声学属性": "无（仅绘图用，不参与建模）" }
+    },
+    "FF-FURN-活动家具": {
+      "standard_code": "FURN-MOVABLE",
+      "component_type": "活动家具",
+      "acoustic_attributes": {
+        "吸声系数(α)": "0.2（250Hz）, 0.3（500Hz）, 0.25（1000Hz）",
+        "声反射系数(ρ)": "0.75（500Hz）"
+      }
+    },
+    "开洞": {
+      "standard_code": "OPENING-HOLE",
+      "component_type": "建筑开口/洞口",
+      "acoustic_attributes": {
+        "隔声量(Rw)": "0dB（完全透声）",
+        "声学影响": "洞口会导致房间隔声量骤降，需按开口面积修正"
+      }
+    },
+    "L-00-建筑底线": {
+      "standard_code": "ARCH-BASE-LINE",
+      "component_type": "建筑基准线",
+      "acoustic_attributes": { "声学属性": "无（仅绘图用，不参与建模）" }
+    }
+  },
+  "components": [
+    {
+      "gb_code": "25-01-01-01",
+      "international_code": "I-PUBL-DOOR-900",
+      "dxf_layer_alias": ["I-PUBL-DOOR", "公共门", "钢制平开门"],
+      "chinese_name": "内部公共区域钢制平开门（900mm宽）",
+      "category": "门-公共门-钢制门",
+      "attributes": {
+        "基本属性": { "洞口尺寸": "900×2100mm" },
+        "声学建模参数": { "计权隔声量(Rw)": "28dB" },
+        "dxf_mapping_note": "适配DXF中I-PUBL-DOOR图层"
+      }
+    },
+    {
+      "gb_code": "25-02-02-01",
+      "international_code": "I-PRIV-WINDOW-1200-LOW-E",
+      "dxf_layer_alias": ["WINDOW", "02_PLAN$0$A_WINDOW", "A-WINDOW-窗", "WINDOW_TEXT"],
+      "chinese_name": "内部私密区域断桥铝Low-E中空平开窗（1200mm宽）",
+      "category": "窗-私密窗-断桥铝窗",
+      "attributes": {
+        "基本属性": { "玻璃配置": "5mm+12A+5mm Low-E中空钢化玻璃" },
+        "声学建模参数": { "计权隔声量(Rw)": "35dB" },
+        "dxf_mapping_note": "覆盖所有WINDOW相关图层，WINDOW_TEXT为标注图层（复用窗参数）"
+      }
+    },
+    {
+      "gb_code": "20-01-01-01",
+      "international_code": "STR-WALL-BRICK-240-ACOUSTIC",
+      "dxf_layer_alias": ["WALL", "D-WALL", "I-WALL"],
+      "chinese_name": "240mm黏土砖墙（声学优化版）",
+      "category": "墙体-砌体墙-砖墙",
+      "attributes": {
+        "基本属性": { "墙体厚度": "240mm" },
+        "声学建模参数": { "计权隔声量(Rw)": "45dB" },
+        "dxf_mapping_note": "覆盖D-WALL/I-WALL等墙体变体图层"
+      }
+    },
+    {
+      "gb_code": "20-02-01-01",
+      "international_code": "STR-COLUMN-STEEL",
+      "dxf_layer_alias": ["COLUMN", "colum", "钢柱"],
+      "chinese_name": "热轧H型钢柱（Q355B）",
+      "category": "结构-柱-钢柱",
+      "attributes": {
+        "基本属性": { "截面尺寸": "H300×200×8×12mm" },
+        "声学建模参数": { "吸声系数(α)": "0.01（全频段）" },
+        "dxf_mapping_note": "覆盖colum拼写变体图层"
+      }
+    },
+    {
+      "gb_code": "26-01-00-01",
+      "international_code": "FURN-GENERAL",
+      "dxf_layer_alias": ["A-FURN", "D-FURN-FIXD-1", "D-FURN-MOVE", "FF-FURN-活动家具"],
+      "chinese_name": "通用家具（固定/移动）",
+      "category": "家具-通用家具",
+      "attributes": {
+        "基本属性": { "家具类型": "办公/民用家具（默认）" },
+        "声学建模参数": {
+          "吸声系数(α)": "0.2（250Hz）, 0.3（500Hz）, 0.25（1000Hz）",
+          "撞击噪声级": "65dB（移动家具）/55dB（固定家具）"
+        },
+        "dxf_mapping_note": "覆盖所有FURN相关图层，区分固定/移动家具声学参数"
+      }
+    },
+    {
+      "gb_code": "22-01-01-01",
+      "international_code": "STR-STAIR-CONC",
+      "dxf_layer_alias": ["STAIR"],
+      "chinese_name": "钢筋混凝土楼梯（声学版）",
+      "category": "结构-楼梯-混凝土楼梯",
+      "attributes": {
+        "基本属性": { "踏步数": "12级", "宽度": "1200mm" },
+        "声学建模参数": {
+          "计权规范化撞击声压级(Ln,w)": "78dB",
+          "吸声系数(α)": "0.05（500Hz）",
+          "声反射系数(ρ)": "0.95（500Hz）",
+          "声学改善措施": "踏步铺设橡胶垫可将Ln,w降至60dB"
+        },
+        "dxf_mapping_note": "适配DXF中STAIR图层，重点关注撞击声隔声"
+      }
+    },
+    {
+      "gb_code": "28-01-01-01",
+      "international_code": "FIN-CLNG-SUSPENDED",
+      "dxf_layer_alias": ["I-CLNG-PATT", "I-CLNG-SCDY"],
+      "chinese_name": "悬挂式吊顶（矿棉板）",
+      "category": "装修-吊顶-矿棉板吊顶",
+      "attributes": {
+        "基本属性": { "板材厚度": "15mm", "龙骨间距": "600×600mm" },
+        "声学建模参数": {
+          "吸声系数(α)": "0.5（250Hz）, 0.7（500Hz）, 0.6（1000Hz）",
+          "计权隔声量(Rw)": "25dB",
+          "声学作用": "降低室内混响时间，改善语言清晰度"
+        },
+        "dxf_mapping_note": "覆盖吊顶图案/设计图层，声学建模核心吸声构件"
+      }
+    },
+    {
+      "gb_code": "28-02-01-01",
+      "international_code": "FIN-GRND-TILE",
+      "dxf_layer_alias": ["I-GRND-PATT"],
+      "chinese_name": "陶瓷地砖地面（声学版）",
+      "category": "装修-地面-地砖地面",
+      "attributes": {
+        "基本属性": { "砖型": "600×600mm玻化砖", "厚度": "10mm" },
+        "声学建模参数": {
+          "计权规范化撞击声压级(Ln,w)": "75dB",
+          "吸声系数(α)": "0.02（500Hz）",
+          "声反射系数(ρ)": "0.98（500Hz）",
+          "声学改善措施": "铺设20mm厚地毯可将Ln,w降至50dB"
+        },
+        "dxf_mapping_note": "适配DXF中I-GRND-PATT地面图案图层"
+      }
+    },
+    {
+      "gb_code": "28-03-01-01",
+      "international_code": "FIN-PUBL-FINISH",
+      "dxf_layer_alias": ["I-PUBL-FNSH", "I-PUBL-PLAT"],
+      "chinese_name": "公共区域装修（墙面/平台）",
+      "category": "装修-公共装修-通用",
+      "attributes": {
+        "基本属性": { "装修材质": "乳胶漆墙面/大理石平台（默认）" },
+        "声学建模参数": {
+          "乳胶漆墙面α": "0.1（500Hz）",
+          "大理石平台α": "0.05（500Hz）",
+          "声学作用": "公共区域需控制混响时间≤1.5s（报告厅）"
+        },
+        "dxf_mapping_note": "覆盖公共装修/平台图层"
+      }
+    },
+    {
+      "gb_code": "99-00-00-01",
+      "international_code": "BASE-LAYER",
+      "dxf_layer_alias": ["0", "0-基本线", "0-看线", "看线", "平面看线", "DOTE", "PROMPT", "L-00-建筑底线"],
+      "chinese_name": "绘图辅助图层（线/点/标注）",
+      "category": "辅助图层-通用",
+      "attributes": {
+        "基本属性": { "图层用途": "绘图基准/参考/标注，无实体构件" },
+        "声学建模参数": { "声学属性": "无（不参与声学建模）" },
+        "dxf_mapping_note": "覆盖所有辅助性图层，建模时可忽略"
+      }
+    },
+    {
+      "gb_code": "99-00-00-02",
+      "international_code": "OPENING-HOLE",
+      "dxf_layer_alias": ["开洞"],
+      "chinese_name": "建筑洞口/开口",
+      "category": "辅助构件-洞口",
+      "attributes": {
+        "基本属性": { "洞口类型": "门窗洞/设备洞（默认）" },
+        "声学建模参数": {
+          "隔声量(Rw)": "0dB",
+          "声学修正公式": "房间综合隔声量 = 墙体Rw × (1 - 开口面积/墙体面积)"
+        },
+        "dxf_mapping_note": "适配DXF中「开洞」图层，声学建模关键修正项"
+      }
+    },
+
+    {
+      "gb_code": "99-01-02-01",
+      "international_code": "WINDOW-NUMBER",
+      "dxf_layer_alias": ["02_PLAN$0$A_N_WINNUM"],
+      "chinese_name": "窗户编号标注图层",
+      "category": "辅助图层-门窗标注",
+      "attributes": {
+        "基本属性": { "图层用途": "窗编号标注，无实体构件" },
+        "声学建模参数": { "声学属性": "无（复用对应窗的声学参数）" },
+        "dxf_mapping_note": "窗编号图层关联到对应窗构件的声学参数"
+      }
+    }
+  ]
+}

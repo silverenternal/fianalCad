@@ -1,0 +1,21 @@
+{
+  "enabled_features": {
+    "EntitySelection": true,
+    "SeatingRecognition": true,
+    "ConvexHull": true,
+    "Rendering": true,
+    "Parametric": true,
+    "EnterpriseFeatures": false,
+    "FileIO": true,
+    "UI": false,
+    "Database": false,
+    "Network": false
+  },
+  "feature_params": {
+    "max_entities": 10000,
+    "selection_precision": 0.01,
+    "render_quality": "high",
+    "enable_logging": true,
+    "max_concurrent_operations": 4
+  }
+}

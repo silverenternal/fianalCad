@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "units": "mm",
+  "coordinate_system": "right-handed",
+  "geometry": {
+    "outer_boundary": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        1000.0,
+        0.0
+      ],
+      [
+        1000.0,
+        1000.0
+      ],
+      [
+        0.0,
+        1000.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "holes": []
+  },
+  "boundaries": [
+    {
+      "boundary_index": 0,
+      "material": "HardWall"
+    }
+  ],
+  "sources": [
+    {
+      "position": [
+        500.0,
+        500.0
+      ],
+      "source_type": "PointSource",
+      "properties": {}
+    }
+  ],
+  "metadata": {
+    "created_at": "2026-01-22T06:39:34.134327200+00:00",
+    "modified_at": "2026-01-22T06:39:34.134341700+00:00",
+    "creator": "FinalCAD Test Suite",
+    "version": "1.0",
+    "processing_params": {
+      "cleaning_tolerance": 5.0,
+      "topology_params": {
+        "node_merge_tolerance": 2.0,
+        "edge_intersection_tolerance": 1.0
+      },
+      "boundary_params": {
+        "min_room_area": 1000.0,
+        "connection_tolerance": 5.0,
+        "column_radius_threshold": 100.0
+      }
+    },
+    "validation_results": null
+  }
+}

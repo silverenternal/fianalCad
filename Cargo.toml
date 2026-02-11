@@ -1,0 +1,127 @@
+[package]
+name = "finalCAD"
+version = "0.1.0"
+edition = "2021"
+default-run = "finalCAD"
+build = "build.rs"
+
+# This project contains both a library and a binary
+[lib]
+name = "final_cad_lib"
+path = "src/lib.rs"
+
+[[bin]]
+name = "finalCAD"
+path = "src/main.rs"
+
+[[bin]]
+name = "gui"
+path = "src/bin/gui.rs"
+
+[[example]]
+name = "advanced_seating_recognition_demo"
+path = "examples/advanced_seating_recognition_demo.rs"
+
+[[example]]
+name = "analyze_layers"
+path = "examples/analyze_layers.rs"
+
+[[example]]
+name = "boundary_material_assignment"
+path = "examples/boundary_material_assignment.rs"
+
+[[example]]
+name = "component_debugger"
+path = "examples/component_debugger.rs"
+
+[[example]]
+name = "comprehensive_boundary_analysis"
+path = "examples/comprehensive_boundary_analysis.rs"
+
+[[example]]
+name = "convex_hull_demo"
+path = "examples/convex_hull_demo.rs"
+
+[[example]]
+name = "demo_boundary_column_detection"
+path = "examples/demo_boundary_column_detection.rs"
+
+[[example]]
+name = "dxf_analyzer"
+path = "examples/dxf_analyzer.rs"
+
+[[example]]
+name = "boundary_generation_demo"
+path = "examples/boundary_generation_demo.rs"
+
+[[example]]
+name = "seating_visualizer"
+path = "examples/seating_visualizer.rs"
+
+[[example]]
+name = "optimized_seating_recognition_demo"
+path = "examples/optimized_seating_recognition_demo.rs"
+
+[[example]]
+name = "enhanced_seating_demo"
+path = "examples/enhanced_seating_demo.rs"
+
+[[example]]
+name = "advanced_seating_analysis_demo"
+path = "examples/advanced_seating_analysis_demo.rs"
+
+[dependencies]
+# 错误处理
+thiserror = "1.0"
+# 日志
+env_logger = "0.10"
+log = "0.4"
+# 序列化/反序列化（配置/文件）
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+config = "0.14"
+# 正则表达式
+regex = "1.0"
+# 数学计算
+glam = "0.24"
+# UUID生成
+uuid = { version = "1.0", features = ["v4"] }
+# 时间处理
+chrono = { version = "0.4", features = ["clock"] }
+# CLI解析（可选）
+clap = { version = "4.4", features = ["derive"] }
+# 图像处理
+image = "0.24"
+# 异步运行时
+tokio = { version = "1.0", features = ["full"] }
+# Python集成（可选）
+pyo3 = { version = "0.22", optional = true, features = ["auto-initialize"] }
+# 随机数生成（可选）
+rand = { version = "0.8", optional = true }
+# GUI库
+egui = { version = "0.27", optional = true }
+eframe = { version = "0.27", optional = true }
+rfd = { version = "0.14", optional = true }
+ndarray = "0.17.2"
+num-traits = "0.2.19"
+ordered-float = "3.0"
+# 并行处理
+rayon = "1.7"
+# 线性代数
+nalgebra = { version = "0.32", features = ["mint"] }
+
+[features]
+default = ["cli"]
+cli = ["dep:rand"]
+python-integration = ["dep:pyo3"]
+render = []
+visualization = []
+gui = ["dep:egui", "dep:eframe", "dep:rfd"]
+enterprise = []
+# Additional features referenced in code
+image = []
+
+[dev-dependencies]
+tempfile = "3.0"
+rand = "0.8"
